@@ -24,16 +24,6 @@ stages:
       vmImage: ubuntu-latest
     steps:
     - task: Docker@2
-      displayName: Dev Build Geoserver 2.25 image and Push
-      inputs:
-        command: buildAndPush
-        dockerfile: '$(Build.SourcesDirectory)/geoserver_2_25/Dockerfile'
-        tags: | 
-              appsteam-geoserver_2_25_latest
-              appsteam-geoserver_2_25_$(tagDate)              
-        containerRegistry: DockerGitHub
-        repository: ghcr.io/dbca-wa/build-docker-geoserver
-    - task: Docker@2
       displayName: Dev Build Geoserver 2.27 image and Push
       inputs:
         command: buildAndPush
